@@ -8,40 +8,49 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09090d;color:#eee;font-family:Tahoma,Arial,sans-serif}
-header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29232a;background:#0d0d12;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#ed263c;letter-spacing:2px}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+:root{--red:#ed263f;--bg:#09090e;--panel:#13131c;--line:#292936;--muted:#a3a3b2}
+body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0d0d13ed;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:var(--red);letter-spacing:3px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 a{color:#ddd;text-decoration:none}
-a:hover{color:#ed263c}
-button{border:0;border-radius:8px;padding:12px 17px;background:#e5223b;color:white;font-weight:bold;cursor:pointer;font-family:inherit}
-button:hover{background:#ff344d}
-button.secondary{background:#24242d;color:#eee}
-button:disabled{opacity:.5;cursor:not-allowed}
-.container{width:min(1050px,92%);margin:auto}
-.hero{padding:85px 10px 65px;text-align:center;background:radial-gradient(ellipse at top,#301019 0%,#09090d 65%)}
-.hero h1{font-size:clamp(38px,8vw,72px);margin:0;color:#f12b43;letter-spacing:4px}
-.hero p{color:#aaa;line-height:2}
-section{padding:48px 0}
-h2{color:#f02a43}
-.card{background:#121219;border:1px solid #29232d;border-radius:14px;padding:22px;margin:14px 0}
+a:hover{color:var(--red)}
+button{border:0;border-radius:9px;padding:12px 17px;background:var(--red);color:white;font-weight:bold;cursor:pointer;font-family:inherit}
+button.secondary{background:#292936}
+button.danger{background:#7d1e2b}
+button:disabled{opacity:.5}
+.container{width:min(1100px,92%);margin:auto}
+.hero{text-align:center;padding:95px 10px 75px;background:radial-gradient(ellipse at top,#48121e 0%,#09090e 68%)}
+.hero h1{font-size:clamp(38px,8vw,75px);margin:0;color:var(--red);letter-spacing:4px}
+.hero p{color:#bbb;line-height:2}
+section{padding:42px 0}
+h2{color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.muted{color:#999;line-height:1.9}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;background:#09090e;border:1px solid #39333e;border-radius:8px;color:white;font:inherit}
+.muted{color:var(--muted);line-height:2}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;background:#09090f;border:1px solid #393947;border-radius:9px;color:white;font:inherit}
 textarea{min-height:90px;resize:vertical}
 label{font-size:13px;color:#bbb}
 .hidden{display:none!important}
-.status{padding:12px;border-radius:8px;background:#21171b;color:#ff9aa6;margin:12px 0;line-height:1.8}
-.good{background:#14231b;color:#8ce5a9}
-.chatbox{height:340px;overflow:auto;background:#09090e;border:1px solid #302a35;border-radius:10px;padding:12px;margin:12px 0}
+.status{padding:12px;border-radius:9px;background:#28171d;color:#ff9daa;margin:12px 0;line-height:1.8}
+.good{background:#14271c;color:#91e7ad}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row input{flex:1;min-width:120px}
+.chatbox{height:320px;overflow:auto;background:#09090f;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
 .msg{padding:11px 13px;border-radius:10px;margin:9px 0;max-width:90%;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.user{background:#4b1722;margin-right:auto}
-.msg.assistant{background:#20202a;margin-left:auto}
-.row{display:flex;gap:8px;align-items:center}
-.row input{margin:0}
-.application{border:1px solid #39313a;padding:14px;border-radius:9px;margin:10px 0}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
-.small{font-size:12px;color:#999}
+.msg.assistant{background:#242431;margin-left:auto}
+.application{border:1px solid #393947;padding:14px;border-radius:10px;margin:10px 0}
+.small{font-size:12px;color:#999;line-height:1.8}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid var(--line)}
+#supportLauncher{position:fixed;bottom:22px;left:20px;z-index:30;width:58px;height:58px;border-radius:50%;padding:0;font-size:23px;box-shadow:0 5px 25px #ed263f55}
+#supportPanel{position:fixed;bottom:92px;left:15px;width:min(380px,calc(100vw - 30px));height:min(550px,75vh);z-index:30;background:#12121b;border:1px solid #45404b;border-radius:16px;padding:15px;box-shadow:0 10px 45px #000b;display:flex;flex-direction:column}
+#supportMessages{flex:1;overflow:auto;background:#09090f;border-radius:10px;padding:10px;margin:10px 0}
+.supportTop{display:flex;justify-content:space-between;align-items:center}
+.adminTabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.adminTabs button{font-size:12px}
+.adminItem{background:#0b0b12;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:10px;font-size:13px}.hero{padding:65px 10px}}
 </style>
 </head>
 <body>
@@ -51,8 +60,8 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
   <nav>
     <a href="#home">خانه</a>
     <a href="#about">درباره ما</a>
-    <a href="#modes">مودها</a>
-    <a href="#rules">قوانین</a>
+    <a href="#modes">امکانات</a>
+    <a href="#announcements">اطلاعیه‌ها</a>
     <a href="#join">عضویت</a>
     <a href="#account">حساب کاربری</a>
   </nav>
@@ -70,36 +79,31 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
 <section id="about">
   <h2>درباره ATLAS</h2>
   <div class="card">
-    <p class="muted">به خانواده ATLAS خوش آمدید. هدف ما ساختن یک تیم منظم، فعال و متحد در Call of Duty Mobile است. احترام به اعضا و همکاری تیمی اولویت ماست.</p>
+    <p class="muted">به خانواده ATLAS خوش آمدید. هدف ما ساختن یک تیم منظم، فعال و متحد در Call of Duty Mobile است.</p>
   </div>
 </section>
 
 <section id="modes">
-  <h2>حالت‌های بازی</h2>
+  <h2>امکانات سایت</h2>
   <div class="grid">
-    <div class="card"><h3>Battle Royale</h3><p class="muted">بازی تیمی و رقابت برای پیروزی.</p></div>
-    <div class="card"><h3>Multiplayer</h3><p class="muted">تمرین، هماهنگی و رقابت گروهی.</p></div>
-    <div class="card"><h3>Ranked</h3><p class="muted">پیشرفت و ارتقای سطح تیم.</p></div>
+    <div class="card"><h3>درخواست عضویت</h3><p class="muted">ارسال درخواست و پیگیری وضعیت آن.</p></div>
+    <div class="card"><h3>گفتگوی شخصی</h3><p class="muted">گفتگو و مشاهده تاریخچه پیام‌های حساب خودت.</p></div>
+    <div class="card"><h3>پشتیبانی</h3><p class="muted">ارسال پیام به پشتیبانی حتی بدون ساخت حساب.</p></div>
+    <div class="card"><h3>نظرات و پیشنهادها</h3><p class="muted">ارسال نظر درباره سایت و امکانات آن.</p></div>
   </div>
 </section>
 
-<section id="rules">
-  <h2>قوانین کلن</h2>
-  <div class="card">
-    <p class="muted">
-      ۱. احترام به تمام اعضا الزامی است.<br>
-      ۲. توهین و ایجاد درگیری ممنوع است.<br>
-      ۳. فعالیت و همکاری تیمی اهمیت دارد.<br>
-      ۴. اطلاعات و تصمیمات داخلی کلن باید محترم شمرده شوند.<br>
-      ۵. تصمیم نهایی مدیریت در چارچوب قوانین کلن اجرا می‌شود.
-    </p>
+<section id="announcements">
+  <h2>اطلاعیه‌ها</h2>
+  <div id="publicAnnouncements" class="card">
+    <p class="muted">در حال دریافت اطلاعیه‌ها...</p>
   </div>
 </section>
 
 <section id="account">
   <h2>حساب کاربری</h2>
   <div id="authArea" class="card">
-    <div id="authTabs" class="row">
+    <div class="row">
       <button id="showSignup">ثبت‌نام</button>
       <button id="showLogin" class="secondary">ورود</button>
     </div>
@@ -107,20 +111,20 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
     <form id="signupForm">
       <h3>ساخت حساب ATLAS</h3>
       <label>نام نمایشی</label>
-      <input id="signupName" maxlength="40" required placeholder="نام شما">
+      <input id="signupName" maxlength="40" required>
       <label>ایمیل</label>
-      <input id="signupEmail" type="email" required placeholder="name@example.com">
-      <label>رمز عبور (حداقل ۶ کاراکتر)</label>
-      <input id="signupPassword" type="password" minlength="6" required placeholder="رمز عبور">
+      <input id="signupEmail" type="email" required>
+      <label>رمز عبور</label>
+      <input id="signupPassword" type="password" minlength="6" required>
       <button type="submit">ساخت حساب</button>
     </form>
 
     <form id="loginForm" class="hidden">
       <h3>ورود به حساب</h3>
       <label>ایمیل</label>
-      <input id="loginEmail" type="email" required placeholder="ایمیل">
+      <input id="loginEmail" type="email" required>
       <label>رمز عبور</label>
-      <input id="loginPassword" type="password" required placeholder="رمز عبور">
+      <input id="loginPassword" type="password" required>
       <button type="submit">ورود</button>
     </form>
     <div id="authMessage" class="status hidden"></div>
@@ -137,36 +141,35 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
 <section id="join">
   <h2>درخواست عضویت</h2>
   <div class="card">
-    <p class="muted">برای ارسال درخواست، ابتدا وارد حساب کاربری خود شوید.</p>
+    <p class="muted">برای ارسال درخواست ابتدا وارد حساب کاربری شو.</p>
     <form id="applicationForm">
       <label>نام داخل بازی</label>
-      <input id="gameName" required maxlength="40" placeholder="نام اکانت CODM">
+      <input id="gameName" required maxlength="40">
       <label>UID بازی</label>
-      <input id="gameUid" required maxlength="40" placeholder="شناسه بازیکن">
+      <input id="gameUid" required maxlength="40">
       <label>رنک فعلی</label>
-      <input id="gameRank" maxlength="40" placeholder="مثلاً Legendary">
+      <input id="gameRank" maxlength="40">
       <label>حالت مورد علاقه</label>
       <select id="gameMode">
         <option value="Battle Royale">Battle Royale</option>
         <option value="Multiplayer">Multiplayer</option>
         <option value="هر دو">هر دو</option>
       </select>
-      <label>توضیحات (اختیاری)</label>
-      <textarea id="applicationNote" maxlength="500" placeholder="کمی درباره خودت بنویس"></textarea>
-      <button id="applicationSubmit" type="submit">ارسال درخواست</button>
+      <label>توضیحات</label>
+      <textarea id="applicationNote" maxlength="500"></textarea>
+      <button type="submit">ارسال درخواست</button>
     </form>
     <div id="applicationMessage" class="status hidden"></div>
   </div>
 </section>
 
 <section id="chat">
-  <h2>ATLAS AI</h2>
+  <h2>گفتگوی حساب کاربری</h2>
   <div class="card">
-    <p class="muted">برای استفاده از چت باید وارد حساب کاربری شده باشی.</p>
-    <div id="chatLocked" class="status">ابتدا از قسمت حساب کاربری وارد شو.</div>
+    <div id="chatLocked" class="status">برای استفاده از این بخش وارد حساب شو.</div>
     <div id="chatArea" class="hidden">
       <div class="row">
-        <strong>گفتگوی شما</strong>
+        <strong>گفتگوی شخصی شما</strong>
         <button id="newChatBtn" class="secondary">گفتگوی جدید</button>
       </div>
       <div id="chatMessages" class="chatbox"></div>
@@ -176,374 +179,58 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29232a}
           <button type="submit">ارسال</button>
         </div>
       </form>
-      <p class="small">پیام‌ها در حساب کاربری شما ذخیره می‌شوند.</p>
+      <p class="small">تاریخچه این گفتگو برای حساب شما ذخیره می‌شود.</p>
     </div>
   </div>
+</section>
+
+<section id="feedback">
+  <h2>نظرات و پیشنهادها</h2>
+  <div class="card">
+    <p class="muted">نظرت درباره سایت رو بنویس. بعد از بررسی مدیریت، در صورت تأیید منتشر می‌شود.</p>
+    <form id="feedbackForm">
+      <label>نام نمایشی</label>
+      <input id="feedbackName" maxlength="40" placeholder="نام یا لقب">
+      <label>نظر یا پیشنهاد</label>
+      <textarea id="feedbackText" maxlength="1000" required placeholder="نظرت رو بنویس..."></textarea>
+      <button type="submit">ثبت نظر</button>
+    </form>
+    <div id="feedbackMessage" class="status hidden"></div>
+  </div>
+  <div id="publicFeedback"></div>
 </section>
 
 <section id="admin" class="hidden">
   <h2>پنل مدیریت ATLAS</h2>
   <div class="card">
-    <p class="muted">درخواست‌های عضویت کاربران</p>
-    <button id="refreshApplications" class="secondary">به‌روزرسانی فهرست</button>
-    <div id="adminApplications"></div>
+    <div id="adminStats" class="grid"></div>
+    <div class="adminTabs">
+      <button data-tab="applications">درخواست‌های عضویت</button>
+      <button data-tab="support">پشتیبانی</button>
+      <button data-tab="feedback">نظرات</button>
+      <button data-tab="announcements">اطلاعیه‌ها</button>
+      <button data-tab="chats">گفتگوها</button>
+    </div>
+    <div id="adminContent"></div>
   </div>
 </section>
 </main>
 
 <footer>ATLAS FAMILY · Call of Duty Mobile</footer>
 
-<script>
-/* اتصال Supabase */
-const SUPABASE_URL = "https://jeysgluexusrhemhvwwg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Y_ActYWVnZjmpvt3GA9LSg_pW6wGv_V";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let currentUser = null;
-let currentProfile = null;
-let currentConversationId = null;
-let chatBusy = false;
-
-const $ = id => document.getElementById(id);
-
-function showMessage(id, message, good=false) {
-  const el = $(id);
-  el.textContent = message;
-  el.classList.remove("hidden", "good");
-  if (good) el.classList.add("good");
-}
-
-function hideMessage(id) {
-  $(id).classList.add("hidden");
-}
-
-function setAuthMode(mode) {
-  $("signupForm").classList.toggle("hidden", mode !== "signup");
-  $("loginForm").classList.toggle("hidden", mode !== "login");
-  $("showSignup").classList.toggle("secondary", mode !== "signup");
-  $("showLogin").classList.toggle("secondary", mode !== "login");
-  hideMessage("authMessage");
-}
-
-$("showSignup").addEventListener("click", () => setAuthMode("signup"));
-$("showLogin").addEventListener("click", () => setAuthMode("login"));
-
-/* ثبت‌نام */
-$("signupForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const name = $("signupName").value.trim();
-  const email = $("signupEmail").value.trim();
-  const password = $("signupPassword").value;
-
-  if (password.length < 6) {
-    showMessage("authMessage", "رمز عبور باید حداقل ۶ کاراکتر باشد.");
-    return;
-  }
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: { data: { display_name: name } }
-  });
-
-  if (error) {
-    showMessage("authMessage", error.message);
-    return;
-  }
-
-  if (data.session) {
-    showMessage("authMessage", "حساب ساخته شد و وارد شدی.", true);
-  } else {
-    showMessage("authMessage", "حساب ساخته شد. ایمیلت را برای تأیید بررسی کن؛ بعد از تأیید وارد شو.", true);
-  }
-});
-
-/* ورود */
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) showMessage("authMessage", error.message);
-  else showMessage("authMessage", "با موفقیت وارد شدی.", true);
-});
-
-/* خروج */
-$("logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-});
-
-/* وضعیت حساب و نقش */
-async function updateAccount() {
-  const { data: { user } } = await db.auth.getUser();
-  currentUser = user;
-
-  $("authArea").classList.toggle("hidden", !!user);
-  $("userArea").classList.toggle("hidden", !user);
-  $("chatLocked").classList.toggle("hidden", !!user);
-  $("chatArea").classList.toggle("hidden", !user);
-
-  if (!user) {
-    currentProfile = null;
-    currentConversationId = null;
-    $("admin").classList.add("hidden");
-    $("chatMessages").replaceChildren();
-    return;
-  }
-
-  $("userEmail").textContent = user.email || "";
-  const { data: profile, error } = await db
-    .from("atlas_profiles")
-    .select("display_name, role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    showMessage("authMessage", "خطا در دریافت پروفایل: " + error.message);
-    return;
-  }
-
-  currentProfile = profile;
-  const isAdmin = profile?.role === "admin";
-  $("userRole").textContent = isAdmin ? "نقش حساب: مدیر" : "نقش حساب: کاربر";
-  $("admin").classList.toggle("hidden", !isAdmin);
-
-  await loadOrCreateConversation();
-  if (isAdmin) await loadApplications();
-}
-
-/* درخواست عضویت */
-$("applicationForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!currentUser) {
-    showMessage("applicationMessage", "برای ارسال درخواست ابتدا وارد حساب شو.");
-    return;
-  }
-
-  const payload = {
-    user_id: currentUser.id,
-    game_name: $("gameName").value.trim(),
-    codm_uid: $("gameUid").value.trim(),
-    rank: $("gameRank").value.trim(),
-    mode: $("gameMode").value,
-    note: $("applicationNote").value.trim()
-  };
-
-  const { error } = await db.from("atlas_applications").insert(payload);
-
-  if (error) {
-    showMessage("applicationMessage", "ارسال نشد: " + error.message);
-    return;
-  }
-
-  $("applicationForm").reset();
-  showMessage("applicationMessage", "درخواستت با موفقیت ثبت شد.", true);
-});
-
-/* گفتگوی جدید و بارگذاری تاریخچه */
-async function loadOrCreateConversation() {
-  if (!currentUser) return;
-
-  const { data, error } = await db
-    .from("atlas_conversations")
-    .select("id")
-    .eq("user_id", currentUser.id)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  if (data) {
-    currentConversationId = data.id;
-    await loadMessages();
-  } else {
-    await createConversation();
-  }
-}
-
-async function createConversation() {
-  if (!currentUser) return;
-
-  const { data, error } = await db
-    .from("atlas_conversations")
-    .insert({ user_id: currentUser.id, title: "گفتگوی جدید" })
-    .select("id")
-    .single();
-
-  if (error) {
-    alert("ساخت گفتگو ناموفق بود: " + error.message);
-    return;
-  }
-
-  currentConversationId = data.id;
-  $("chatMessages").replaceChildren();
-}
-
-$("newChatBtn").addEventListener("click", createConversation);
-
-function addMessageToScreen(role, content) {
-  const bubble = document.createElement("div");
-  bubble.className = "msg " + (role === "user" ? "user" : "assistant");
-  bubble.textContent = content;
-  $("chatMessages").appendChild(bubble);
-  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
-}
-
-async function loadMessages() {
-  if (!currentConversationId || !currentUser) return;
-
-  const { data, error } = await db
-    .from("atlas_messages")
-    .select("role, content")
-    .eq("conversation_id", currentConversationId)
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  $("chatMessages").replaceChildren();
-  (data || []).forEach(message => addMessageToScreen(message.role, message.content));
-}
-
-async function saveMessage(role, content) {
-  const { error } = await db.from("atlas_messages").insert({
-    conversation_id: currentConversationId,
-    user_id: currentUser.id,
-    role,
-    content
-  });
-
-  if (error) throw error;
-}
-
-/* پاسخ ساده نمونه؛ این بخش هنوز هوش مصنوعی واقعی نیست */
-function atlasReply(message) {
-  const text = message.toLowerCase();
-
-  if (text.includes("سلام")) return "سلام! به ATLAS AI خوش اومدی. چطور می‌تونم کمکت کنم؟";
-  if (text.includes("کلن")) return "برای عضویت در ATLAS از بخش درخواست عضویت فرم رو تکمیل کن.";
-  if (text.includes("قانون")) return "احترام، فعالیت و همکاری تیمی از قوانین اصلی ATLAS هستن.";
-  if (text.includes("رنک")) return "برای پیشرفت رنک، هماهنگی تیمی و تمرین منظم اهمیت زیادی داره.";
-  return "پیامت دریافت شد. در نسخه فعلی پاسخ‌های من محدود و از پیش تعریف‌شده هستن.";
-}
-
-/* ارسال پیام و ذخیره در دیتابیس */
-$("chatForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!currentUser) {
-    $("chatLocked").classList.remove("hidden");
-    return;
-  }
-  if (chatBusy || !currentConversationId) return;
-
-  const message = $("chatInput").value.trim();
-  if (!message) return;
-
-  chatBusy = true;
-  $("chatInput").disabled = true;
-
-  try {
-    $("chatInput").value = "";
-    await saveMessage("user", message);
-    addMessageToScreen("user", message);
-
-    const reply = atlasReply(message);
-    await saveMessage("assistant", reply);
-    addMessageToScreen("assistant", reply);
-  } catch (error) {
-    showMessage("authMessage", "ذخیره پیام انجام نشد: " + error.message);
-  } finally {
-    chatBusy = false;
-    $("chatInput").disabled = false;
-    $("chatInput").focus();
-  }
-});
-
-/* پنل مدیریت درخواست‌ها */
-async function loadApplications() {
-  if (currentProfile?.role !== "admin") return;
-
-  const holder = $("adminApplications");
-  holder.replaceChildren();
-
-  const { data, error } = await db
-    .from("atlas_applications")
-    .select("id, user_id, game_name, codm_uid, rank, mode, note, status, created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    holder.textContent = "خطا در دریافت درخواست‌ها: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    holder.textContent = "هنوز درخواستی ثبت نشده است.";
-    return;
-  }
-
-  data.forEach(app => {
-    const card = document.createElement("div");
-    card.className = "application";
-
-    const info = document.createElement("p");
-    info.textContent =
-      "نام بازی: " + app.game_name +
-      " | UID: " + app.codm_uid +
-      " | رنک: " + (app.rank || "-") +
-      " | حالت: " + (app.mode || "-") +
-      " | وضعیت: " + app.status +
-      " | توضیحات: " + (app.note || "-");
-    card.appendChild(info);
-
-    const select = document.createElement("select");
-    ["pending", "accepted", "rejected"].forEach(status => {
-      const option = document.createElement("option");
-      option.value = status;
-      option.textContent =
-        status === "pending" ? "در انتظار بررسی" :
-        status === "accepted" ? "پذیرفته شده" : "رد شده";
-      option.selected = app.status === status;
-      select.appendChild(option);
-    });
-
-    const updateBtn = document.createElement("button");
-    updateBtn.textContent = "ذخیره وضعیت";
-    updateBtn.addEventListener("click", async () => {
-      const { error: updateError } = await db
-        .from("atlas_applications")
-        .update({ status: select.value })
-        .eq("id", app.id);
-
-      if (updateError) alert("خطا: " + updateError.message);
-      else {
-        alert("وضعیت درخواست به‌روزرسانی شد.");
-        await loadApplications();
-      }
-    });
-
-    card.appendChild(select);
-    card.appendChild(updateBtn);
-    holder.appendChild(card);
-  });
-}
-
-$("refreshApplications").addEventListener("click", loadApplications);
-
-/* بررسی وضعیت ورود در شروع و پس از تغییر حساب */
-db.auth.onAuthStateChange(() => {
-  setTimeout(updateAccount, 0);
-});
-
-updateAccount();
-</script>
+<button id="supportLauncher" aria-label="پشتیبانی">✉</button>
+<div id="supportPanel" class="hidden">
+  <div class="supportTop">
+    <strong>پشتیبانی ATLAS</strong>
+    <button id="closeSupport" class="secondary">×</button>
+  </div>
+  <p class="small">پیام‌های این بخش فقط برای شما و مدیریت قابل مشاهده است.</p>
+  <div id="supportMessages"></div>
+  <form id="supportForm">
+    <textarea id="supportInput" maxlength="1500" rows="2" placeholder="پیامت رو بنویس..." required></textarea>
+    <button type="submit">ارسال پیام</button>
+  </form>
+  <div id="supportStatus" class="small"></div>
+</div>
 </body>
 </html>
