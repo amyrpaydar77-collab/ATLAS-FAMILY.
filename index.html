@@ -4,233 +4,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
 <title>ATLAS FAMILY</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
+:root{
+ --bg:#08090d;
+ --panel:#11141c;
+ --panel2:#191d27;
+ --red:#e52d46;
+ --red2:#ff5268;
+ --white:#f5f5f7;
+ --muted:#9295a3;
+ --line:rgba(255,255,255,.09);
+ --green:#51d69a;
+}
 *{box-sizing:border-box}
-:root{--red:#ed263f;--bg:#09090e;--panel:#13131c;--line:#292936;--muted:#a3a3b2}
-body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0d0d13ed;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:var(--red);letter-spacing:3px}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-a{color:#ddd;text-decoration:none}
-a:hover{color:var(--red)}
-button{border:0;border-radius:9px;padding:12px 17px;background:var(--red);color:white;font-weight:bold;cursor:pointer;font-family:inherit}
-button.secondary{background:#292936}
-button.danger{background:#7d1e2b}
-button:disabled{opacity:.5}
-.container{width:min(1100px,92%);margin:auto}
-.hero{text-align:center;padding:95px 10px 75px;background:radial-gradient(ellipse at top,#48121e 0%,#09090e 68%)}
-.hero h1{font-size:clamp(38px,8vw,75px);margin:0;color:var(--red);letter-spacing:4px}
-.hero p{color:#bbb;line-height:2}
-section{padding:42px 0}
-h2{color:var(--red)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.muted{color:var(--muted);line-height:2}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;background:#09090f;border:1px solid #393947;border-radius:9px;color:white;font:inherit}
-textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:#bbb}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:
+ radial-gradient(ellipse at 85% 5%,#e52d461b,transparent 35%),
+ radial-gradient(ellipse at 5% 65%,#e52d460c,transparent 30%)
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
 .hidden{display:none!important}
-.status{padding:12px;border-radius:9px;background:#28171d;color:#ff9daa;margin:12px 0;line-height:1.8}
-.good{background:#14271c;color:#91e7ad}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row input{flex:1;min-width:120px}
-.chatbox{height:320px;overflow:auto;background:#09090f;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
-.msg{padding:11px 13px;border-radius:10px;margin:9px 0;max-width:90%;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.user{background:#4b1722;margin-right:auto}
-.msg.assistant{background:#242431;margin-left:auto}
-.application{border:1px solid #393947;padding:14px;border-radius:10px;margin:10px 0}
-.small{font-size:12px;color:#999;line-height:1.8}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid var(--line)}
-#supportLauncher{position:fixed;bottom:22px;left:20px;z-index:30;width:58px;height:58px;border-radius:50%;padding:0;font-size:23px;box-shadow:0 5px 25px #ed263f55}
-#supportPanel{position:fixed;bottom:92px;left:15px;width:min(380px,calc(100vw - 30px));height:min(550px,75vh);z-index:30;background:#12121b;border:1px solid #45404b;border-radius:16px;padding:15px;box-shadow:0 10px 45px #000b;display:flex;flex-direction:column}
-#supportMessages{flex:1;overflow:auto;background:#09090f;border-radius:10px;padding:10px;margin:10px 0}
+.muted{color:var(--muted);line-height:2}
+.small{font-size:12px;color:var(--muted)}
+.red{color:var(--red)}
+.line{height:1px;background:var(--line);margin:18px 0}
+
+header{
+ position:sticky;top:0;z-index:20;
+ background:#08090ddd;backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line)
+}
+.nav{
+ min-height:75px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--red)}
+.navlinks{display:flex;gap:22px;font-size:13px;color:#c5c6ce}
+.navlinks a:hover{color:var(--red)}
+.navright{display:flex;gap:9px;align-items:center}
+.menuBtn{display:none}
+
+.btn{
+ border:1px solid transparent;border-radius:10px;
+ background:linear-gradient(135deg,var(--red),#a91d35);
+ color:white;padding:11px 18px;font-weight:700;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:#1b1e28;border-color:var(--line)}
+.btn.outline{background:transparent;border-color:#e52d4670}
+.btn.danger{background:#67202d}
+.btn.sm{padding:7px 11px;font-size:12px}
+
+.hero{
+ min-height:560px;display:flex;align-items:center;
+ position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+ background:radial-gradient(ellipse at 20% 40%,#e52d462c,transparent 55%)
+}
+.hero:after{
+ content:"ATLAS";position:absolute;left:-30px;bottom:-105px;
+ font-size:clamp(150px,27vw,350px);font-weight:900;
+ color:#ffffff05;pointer-events:none
+}
+.heroContent{max-width:720px;padding:85px 0;position:relative;z-index:1}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;padding:7px 14px;
+ border:1px solid #e52d4655;border-radius:30px;
+ background:#e52d4612;color:#ff8795;font-size:12px
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.hero h1{
+ font-size:clamp(48px,10vw,100px);line-height:1.15;
+ margin:22px 0;font-weight:900;letter-spacing:3px
+}
+.hero h1 span{color:var(--red);text-shadow:0 0 40px #e52d4640}
+.hero p{color:#a7a9b5;line-height:2.2;max-width:550px}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.heroMeta{display:flex;gap:35px;margin-top:50px;flex-wrap:wrap}
+.meta strong{display:block;font-size:22px}
+.meta span{font-size:11px;color:var(--muted)}
+
+section{padding:70px 0}
+.sectionHead{margin-bottom:26px}
+.sectionHead .tag{font-size:11px;color:var(--red);letter-spacing:2px}
+.sectionHead h2{font-size:27px;margin:8px 0}
+.sectionHead p{color:var(--muted);font-size:13px;line-height:2}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{
+ background:linear-gradient(145deg,#161922f2,#0d0f15f2);
+ border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s
+}
+.card:hover{border-color:#e52d4655;transform:translateY(-2px)}
+.iconbox{
+ width:45px;height:45px;border-radius:13px;
+ display:grid;place-items:center;background:#e52d461c;
+ color:#ff6579;font-size:20px;margin-bottom:15px
+}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{font-size:13px;color:var(--muted);line-height:2}
+
+.aboutBox{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.aboutVisual{
+ min-height:250px;border-radius:20px;border:1px solid #e52d4640;
+ display:grid;place-items:center;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#e52d4635,transparent 65%),#101219
+}
+.aboutVisual strong{font-size:75px;color:#ffffff0d;font-weight:900}
+.aboutVisual span{position:absolute;font-size:27px;font-weight:900;letter-spacing:5px}
+.ruleList{padding-right:20px;color:#c6c7ce;line-height:2.5;font-size:13px}
+.ruleList li::marker{color:var(--red)}
+
+label{display:block;color:#b9bbc6;font-size:12px;margin:12px 0 6px}
+input,textarea,select{
+ width:100%;padding:13px 14px;border-radius:10px;
+ background:#090b10;border:1px solid #292d38;color:white;outline:none
+}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+textarea{min-height:100px;resize:vertical}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.formCard{max-width:680px}
+.status{
+ padding:12px 14px;background:#e52d4618;
+ border:1px solid #e52d4640;border-radius:10px;
+ margin:13px 0;font-size:13px;line-height:1.9
+}
+.status.good{background:#51d69a12;border-color:#51d69a44;color:var(--green)}
+.status.error{color:#ff8795}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tab{
+ background:#191c25;color:#bbb;border:1px solid var(--line);
+ padding:10px 14px;border-radius:9px;font-size:12px
+}
+.tab.active{background:#e52d4625;border-color:var(--red);color:white}
+
+.chatbox{
+ min-height:180px;max-height:350px;overflow:auto;
+ background:#090b10;border:1px solid var(--line);
+ border-radius:12px;padding:12px;margin:14px 0
+}
+.msg{
+ padding:11px 14px;border-radius:12px;margin:9px 0;
+ max-width:90%;font-size:13px;line-height:1.9;
+ white-space:pre-wrap;overflow-wrap:anywhere
+}
+.msg.user{background:#4b1b27;margin-right:auto}
+.msg.assistant{background:#222632;margin-left:auto}
+.msg.admin{background:#26372f;margin-left:auto}
+.adminItem{
+ background:#0b0d13;border:1px solid var(--line);
+ padding:15px;border-radius:12px;margin:12px 0
+}
+.adminItem p{font-size:13px;color:#b6b8c2;line-height:2}
+.stat{
+ background:#0c0e14;border:1px solid var(--line);
+ border-radius:13px;padding:17px
+}
+.stat strong{display:block;font-size:25px;color:var(--red)}
+.stat span{font-size:11px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:35px 0;color:#777;font-size:12px}
+.footerInner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+#supportLauncher{
+ position:fixed;bottom:22px;left:20px;z-index:40;
+ width:59px;height:59px;border-radius:50%;
+ border:1px solid #ffffff25;
+ background:linear-gradient(135deg,var(--red),#a91d35);
+ color:white;font-size:23px;box-shadow:0 5px 30px #e52d4655
+}
+#supportPanel{
+ position:fixed;bottom:94px;left:15px;z-index:40;
+ width:min(390px,calc(100vw - 30px));height:min(550px,75vh);
+ background:#11141c;border:1px solid #373b48;border-radius:17px;
+ padding:15px;display:flex;flex-direction:column;box-shadow:0 15px 60px #000b
+}
 .supportTop{display:flex;justify-content:space-between;align-items:center}
-.adminTabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.adminTabs button{font-size:12px}
-.adminItem{background:#0b0b12;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:10px;font-size:13px}.hero{padding:65px 10px}}
+#supportMessages{flex:1;overflow:auto;background:#090b10;border-radius:10px;padding:10px;margin:12px 0}
+#supportInput{min-height:65px}
+
+@media(max-width:760px){
+ .nav{min-height:68px}
+ .menuBtn{display:block}
+ .navlinks{
+  display:none;position:absolute;top:68px;right:4%;left:4%;
+  background:#12151d;border:1px solid var(--line);
+  padding:18px;border-radius:13px;flex-direction:column
+ }
+ .navlinks.open{display:flex}
+ .navright .btn{padding:9px 12px;font-size:11px}
+ .hero{min-height:490px}
+ .heroContent{padding:65px 0}
+ .heroMeta{gap:20px}
+ .aboutBox{grid-template-columns:1fr}
+ .formGrid{grid-template-columns:1fr}
+ section{padding:55px 0}
+ .sectionHead h2{font-size:24px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="logo">ATLAS</div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#about">درباره ما</a>
-    <a href="#modes">امکانات</a>
-    <a href="#announcements">اطلاعیه‌ها</a>
-    <a href="#join">عضویت</a>
-    <a href="#account">حساب کاربری</a>
+ <div class="container nav">
+  <a class="logo" href="#home">ATLAS<span>.</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">خانه</a>
+   <a href="#about">درباره ما</a>
+   <a href="#features">امکانات</a>
+   <a href="#rules">قوانین</a>
+   <a href="#announcements">اطلاعیه‌ها</a>
+   <a href="#join">عضویت</a>
   </nav>
+  <div class="navright">
+   <a href="#account" class="btn sm">حساب کاربری</a>
+   <button class="btn secondary menuBtn" id="menuBtn">☰</button>
+  </div>
+ </div>
 </header>
 
-<div id="home" class="hero">
-  <div class="container">
-    <h1>ATLAS FAMILY</h1>
-    <p>قدرت، اتحاد و احترام؛ اینجا فقط یک کلن نیست.</p>
-    <a href="#join"><button>درخواست عضویت</button></a>
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="heroContent">
+   <div class="eyebrow"><span class="dot"></span> CALL OF DUTY MOBILE COMMUNITY</div>
+   <h1>ATLAS<br><span>FAMILY</span></h1>
+   <p>اتحاد فقط کنار هم بودن نیست؛ یعنی در هر شرایطی پشت یکدیگر ایستادن. به خانواده ATLAS خوش آمدی.</p>
+   <div class="heroActions">
+    <a href="#join" class="btn">درخواست عضویت</a>
+    <a href="#about" class="btn secondary">بیشتر بدان</a>
+   </div>
+   <div class="heroMeta">
+    <div class="meta"><strong>ATLAS</strong><span>نام خانواده</span></div>
+    <div class="meta"><strong>UNITY</strong><span>اتحاد</span></div>
+    <div class="meta"><strong>RESPECT</strong><span>احترام</span></div>
+   </div>
   </div>
-</div>
-
-<main class="container">
-<section id="about">
-  <h2>درباره ATLAS</h2>
-  <div class="card">
-    <p class="muted">به خانواده ATLAS خوش آمدید. هدف ما ساختن یک تیم منظم، فعال و متحد در Call of Duty Mobile است.</p>
-  </div>
+ </div>
 </section>
 
-<section id="modes">
-  <h2>امکانات سایت</h2>
-  <div class="grid">
-    <div class="card"><h3>درخواست عضویت</h3><p class="muted">ارسال درخواست و پیگیری وضعیت آن.</p></div>
-    <div class="card"><h3>گفتگوی شخصی</h3><p class="muted">گفتگو و مشاهده تاریخچه پیام‌های حساب خودت.</p></div>
-    <div class="card"><h3>پشتیبانی</h3><p class="muted">ارسال پیام به پشتیبانی حتی بدون ساخت حساب.</p></div>
-    <div class="card"><h3>نظرات و پیشنهادها</h3><p class="muted">ارسال نظر درباره سایت و امکانات آن.</p></div>
+<div class="container">
+<section id="about">
+ <div class="aboutBox">
+  <div>
+   <div class="sectionHead">
+    <span class="tag">WHO WE ARE</span>
+    <h2>درباره خانواده <span class="red">ATLAS</span></h2>
+   </div>
+   <p class="muted">ATLAS یک خانواده گیمینگ با هدف ساختن تیمی منظم، فعال و متحد در Call of Duty Mobile است. برای ما احترام، همکاری و تعهد اهمیت بیشتری از اسم و رتبه دارد.</p>
   </div>
+  <div class="aboutVisual"><strong>AF</strong><span>ATLAS FAMILY</span></div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="sectionHead">
+  <span class="tag">OUR FEATURES</span>
+  <h2>امکانات <span class="red">سایت</span></h2>
+  <p>همه چیزهایی که برای ارتباط با خانواده ATLAS نیاز داری.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="iconbox">♙</div><h3>حساب کاربری</h3><p>ساخت حساب، ورود و مشاهده پروفایل.</p></div>
+  <div class="card"><div class="iconbox">⚔</div><h3>درخواست عضویت</h3><p>ارسال درخواست و پیگیری وضعیت آن.</p></div>
+  <div class="card"><div class="iconbox">✉</div><h3>پشتیبانی خصوصی</h3><p>ارتباط با مدیریت حتی بدون ساخت حساب.</p></div>
+  <div class="card"><div class="iconbox">◈</div><h3>اطلاعیه‌ها</h3><p>مشاهده آخرین اطلاعیه‌های مدیریت.</p></div>
+ </div>
+</section>
+
+<section id="rules">
+ <div class="sectionHead">
+  <span class="tag">THE CODE</span>
+  <h2>قوانین خانواده <span class="red">ATLAS</span></h2>
+ </div>
+ <div class="card">
+  <ol class="ruleList">
+   <li>احترام به تمام اعضا الزامی است.</li>
+   <li>توهین و ایجاد درگیری ممنوع است.</li>
+   <li>فعالیت و همکاری تیمی اهمیت دارد.</li>
+   <li>اطلاعات و تصمیمات داخلی کلن باید محترم شمرده شوند.</li>
+   <li>تصمیم نهایی مدیریت در چارچوب قوانین کلن اجرا می‌شود.</li>
+  </ol>
+ </div>
 </section>
 
 <section id="announcements">
-  <h2>اطلاعیه‌ها</h2>
-  <div id="publicAnnouncements" class="card">
-    <p class="muted">در حال دریافت اطلاعیه‌ها...</p>
-  </div>
+ <div class="sectionHead"><span class="tag">LATEST NEWS</span><h2>اطلاعیه‌های <span class="red">ATLAS</span></h2></div>
+ <div id="publicAnnouncements" class="card"><p class="muted">در حال دریافت اطلاعیه‌ها...</p></div>
 </section>
 
 <section id="account">
-  <h2>حساب کاربری</h2>
-  <div id="authArea" class="card">
-    <div class="row">
-      <button id="showSignup">ثبت‌نام</button>
-      <button id="showLogin" class="secondary">ورود</button>
-    </div>
-
-    <form id="signupForm">
-      <h3>ساخت حساب ATLAS</h3>
-      <label>نام نمایشی</label>
-      <input id="signupName" maxlength="40" required>
-      <label>ایمیل</label>
-      <input id="signupEmail" type="email" required>
-      <label>رمز عبور</label>
-      <input id="signupPassword" type="password" minlength="6" required>
-      <button type="submit">ساخت حساب</button>
-    </form>
-
-    <form id="loginForm" class="hidden">
-      <h3>ورود به حساب</h3>
-      <label>ایمیل</label>
-      <input id="loginEmail" type="email" required>
-      <label>رمز عبور</label>
-      <input id="loginPassword" type="password" required>
-      <button type="submit">ورود</button>
-    </form>
-    <div id="authMessage" class="status hidden"></div>
+ <div class="sectionHead"><span class="tag">YOUR ACCOUNT</span><h2>حساب <span class="red">کاربری</span></h2><p>برای استفاده از امکانات اعضا وارد حساب شو یا ثبت‌نام کن.</p></div>
+ <div id="authArea" class="card formCard">
+  <div class="tabs">
+   <button class="tab active" id="showLogin">ورود</button>
+   <button class="tab" id="showSignup">ثبت‌نام</button>
   </div>
-
-  <div id="userArea" class="card hidden">
-    <h3>حساب شما</h3>
-    <p id="userEmail" class="muted"></p>
-    <p id="userRole" class="small"></p>
-    <button id="logoutBtn" class="secondary">خروج از حساب</button>
+  <form id="loginForm">
+   <label>ایمیل</label><input id="loginEmail" type="email" autocomplete="email" required>
+   <label>رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+   <button class="btn" type="submit">ورود به حساب</button>
+  </form>
+  <form id="signupForm" class="hidden">
+   <label>نام نمایشی</label><input id="signupName" maxlength="40" required>
+   <label>ایمیل</label><input id="signupEmail" type="email" required>
+   <label>رمز عبور</label><input id="signupPassword" type="password" minlength="6" required>
+   <button class="btn" type="submit">ساخت حساب</button>
+  </form>
+  <div id="authMessage" class="status hidden"></div>
+ </div>
+ <div id="userArea" class="card hidden">
+  <div class="row">
+   <div><h3 id="userName">کاربر ATLAS</h3><p id="userEmail" class="muted"></p><span id="userRole" class="small"></span></div>
+   <button class="btn secondary" id="logoutBtn">خروج</button>
   </div>
+ </div>
 </section>
 
 <section id="join">
-  <h2>درخواست عضویت</h2>
-  <div class="card">
-    <p class="muted">برای ارسال درخواست ابتدا وارد حساب کاربری شو.</p>
-    <form id="applicationForm">
-      <label>نام داخل بازی</label>
-      <input id="gameName" required maxlength="40">
-      <label>UID بازی</label>
-      <input id="gameUid" required maxlength="40">
-      <label>رنک فعلی</label>
-      <input id="gameRank" maxlength="40">
-      <label>حالت مورد علاقه</label>
-      <select id="gameMode">
-        <option value="Battle Royale">Battle Royale</option>
-        <option value="Multiplayer">Multiplayer</option>
-        <option value="هر دو">هر دو</option>
-      </select>
-      <label>توضیحات</label>
-      <textarea id="applicationNote" maxlength="500"></textarea>
-      <button type="submit">ارسال درخواست</button>
-    </form>
-    <div id="applicationMessage" class="status hidden"></div>
-  </div>
+ <div class="sectionHead"><span class="tag">JOIN THE FAMILY</span><h2>درخواست <span class="red">عضویت</span></h2><p>اطلاعات بازی خود را وارد کن تا درخواستت بررسی شود.</p></div>
+ <div class="card formCard">
+  <form id="applicationForm">
+   <div class="formGrid">
+    <div><label>نام داخل بازی</label><input id="gameName" maxlength="40" required></div>
+    <div><label>UID بازی</label><input id="gameUid" maxlength="40" required></div>
+    <div><label>رنک فعلی</label><input id="gameRank" maxlength="40"></div>
+    <div><label>حالت مورد علاقه</label><select id="gameMode"><option>Battle Royale</option><option>Multiplayer</option><option>هر دو</option></select></div>
+   </div>
+   <label>توضیحات</label><textarea id="applicationNote" maxlength="500"></textarea>
+   <button class="btn" type="submit">ارسال درخواست</button>
+  </form>
+  <div id="applicationMessage" class="status hidden"></div>
+  <div class="line"></div><h3>وضعیت درخواست‌های من</h3>
+  <div id="myApplications" class="muted small">برای مشاهده وارد حساب شو.</div>
+ </div>
 </section>
 
-<section id="chat">
-  <h2>گفتگوی حساب کاربری</h2>
-  <div class="card">
-    <div id="chatLocked" class="status">برای استفاده از این بخش وارد حساب شو.</div>
-    <div id="chatArea" class="hidden">
-      <div class="row">
-        <strong>گفتگوی شخصی شما</strong>
-        <button id="newChatBtn" class="secondary">گفتگوی جدید</button>
-      </div>
-      <div id="chatMessages" class="chatbox"></div>
-      <form id="chatForm">
-        <div class="row">
-          <input id="chatInput" maxlength="1500" placeholder="پیامت رو بنویس..." required>
-          <button type="submit">ارسال</button>
-        </div>
-      </form>
-      <p class="small">تاریخچه این گفتگو برای حساب شما ذخیره می‌شود.</p>
-    </div>
+<section id="personalChat">
+ <div class="sectionHead"><span class="tag">PERSONAL SPACE</span><h2>گفتگوی <span class="red">شخصی</span></h2></div>
+ <div class="card">
+  <div id="chatLocked" class="status">برای استفاده از این بخش وارد حساب کاربری شو.</div>
+  <div id="chatArea" class="hidden">
+   <div class="row"><strong>گفتگوی حساب شما</strong><button id="newChatBtn" class="btn secondary sm">گفتگوی جدید</button></div>
+   <div id="chatMessages" class="chatbox"></div>
+   <form id="chatForm"><textarea id="chatInput" maxlength="1500" placeholder="پیامت را بنویس..." required></textarea><button class="btn" type="submit">ارسال پیام</button></form>
   </div>
+ </div>
 </section>
 
 <section id="feedback">
-  <h2>نظرات و پیشنهادها</h2>
-  <div class="card">
-    <p class="muted">نظرت درباره سایت رو بنویس. بعد از بررسی مدیریت، در صورت تأیید منتشر می‌شود.</p>
-    <form id="feedbackForm">
-      <label>نام نمایشی</label>
-      <input id="feedbackName" maxlength="40" placeholder="نام یا لقب">
-      <label>نظر یا پیشنهاد</label>
-      <textarea id="feedbackText" maxlength="1000" required placeholder="نظرت رو بنویس..."></textarea>
-      <button type="submit">ثبت نظر</button>
-    </form>
-    <div id="feedbackMessage" class="status hidden"></div>
-  </div>
-  <div id="publicFeedback"></div>
+ <div class="sectionHead"><span class="tag">YOUR VOICE</span><h2>نظرات و <span class="red">پیشنهادها</span></h2></div>
+ <div class="card formCard">
+  <form id="feedbackForm">
+   <label>نام نمایشی</label><input id="feedbackName" maxlength="40" placeholder="نام یا لقب">
+   <label>نظر یا پیشنهاد</label><textarea id="feedbackText" maxlength="1000" required></textarea>
+   <button class="btn" type="submit">ثبت نظر</button>
+  </form>
+  <div id="feedbackMessage" class="status hidden"></div>
+  <div class="line"></div><h3>نظرات منتشرشده</h3><div id="publicFeedback"></div>
+ </div>
 </section>
 
 <section id="admin" class="hidden">
-  <h2>پنل مدیریت ATLAS</h2>
-  <div class="card">
-    <div id="adminStats" class="grid"></div>
-    <div class="adminTabs">
-      <button data-tab="applications">درخواست‌های عضویت</button>
-      <button data-tab="support">پشتیبانی</button>
-      <button data-tab="feedback">نظرات</button>
-      <button data-tab="announcements">اطلاعیه‌ها</button>
-      <button data-tab="chats">گفتگوها</button>
-    </div>
-    <div id="adminContent"></div>
-  </div>
+ <div class="sectionHead"><span class="tag">CONTROL CENTER</span><h2>پنل مدیریت <span class="red">ATLAS</span></h2></div>
+ <div id="adminStats" class="grid"></div>
+ <div class="tabs">
+  <button class="tab active" data-tab="applications">درخواست‌ها</button>
+  <button class="tab" data-tab="support">پشتیبانی</button>
+  <button class="tab" data-tab="feedback">نظرات</button>
+  <button class="tab" data-tab="announcements">اطلاعیه‌ها</button>
+ </div>
+ <div id="adminContent" class="card"></div>
 </section>
+</div>
 </main>
 
-<footer>ATLAS FAMILY · Call of Duty Mobile</footer>
+<footer>
+ <div class="container footerInner">
+  <strong class="logo">ATLAS<span>.</span></strong>
+  <span>ATLAS FAMILY · Call of Duty Mobile</span>
+  <a href="#home">بازگشت به بالا ↑</a>
+ </div>
+</footer>
 
 <button id="supportLauncher" aria-label="پشتیبانی">✉</button>
 <div id="supportPanel" class="hidden">
-  <div class="supportTop">
-    <strong>پشتیبانی ATLAS</strong>
-    <button id="closeSupport" class="secondary">×</button>
-  </div>
-  <p class="small">پیام‌های این بخش فقط برای شما و مدیریت قابل مشاهده است.</p>
-  <div id="supportMessages"></div>
-  <form id="supportForm">
-    <textarea id="supportInput" maxlength="1500" rows="2" placeholder="پیامت رو بنویس..." required></textarea>
-    <button type="submit">ارسال پیام</button>
-  </form>
-  <div id="supportStatus" class="small"></div>
+ <div class="supportTop"><strong>پشتیبانی ATLAS</strong><button id="closeSupport" class="btn secondary sm">بستن</button></div>
+ <p class="small">پیام‌های این گفتگو فقط برای شما و مدیریت قابل مشاهده است.</p>
+ <div id="supportMessages"></div>
+ <form id="supportForm">
+  <textarea id="supportInput" maxlength="1500" placeholder="پیامت را بنویس..." required></textarea>
+  <button class="btn" type="submit">ارسال پیام</button>
+ </form>
+ <div id="supportStatus" class="small"></div>
 </div>
-</body>
-</html>
