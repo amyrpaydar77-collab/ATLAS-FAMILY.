@@ -1,151 +1,376 @@
-
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATLAS AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ATLAS | COD Mobile Clan</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-margin:0;background:#0b0b0f;color:white;
-font-family:Tahoma,Arial,sans-serif
+ background:#090909;color:#eee;
+ font-family:Arial,sans-serif;
 }
-#atlas-chat{
-position:fixed;bottom:22px;left:20px;z-index:9999
+:root{--red:#e50920;--dark:#111}
+a{text-decoration:none;color:inherit}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#090909ed;border-bottom:1px solid #252525;
+ padding:18px 8%;display:flex;
+ justify-content:space-between;align-items:center;
 }
-#open-chat{
-background:#c51f32;color:white;border:0;
-border-radius:50px;padding:15px 22px;
-font-weight:bold;cursor:pointer;
-box-shadow:0 0 25px #c51f3266
+.logo{font-size:27px;font-weight:900;color:var(--red);letter-spacing:4px}
+nav{display:flex;gap:25px}
+nav a{font-size:14px;color:#ccc}
+nav a:hover{color:var(--red)}
+.hero{
+ min-height:570px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ padding:60px 20px;
+ background:linear-gradient(#0009,#000e),
+ radial-gradient(circle at center,#45000b,#090909 65%);
 }
-#chat-box{
-display:none;width:min(350px,calc(100vw - 30px));
-height:470px;background:#14141b;
-border:1px solid #75202d;border-radius:18px;
-overflow:hidden;margin-bottom:12px;
-box-shadow:0 10px 40px #000b
+.hero h1{font-size:clamp(55px,12vw,110px);letter-spacing:12px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#aaa;margin:18px 0;font-size:16px}
+.tag{
+ border:1px solid var(--red);padding:9px 24px;
+ color:var(--red);letter-spacing:4px;margin:12px;
 }
-#chat-header{
-background:linear-gradient(120deg,#a7192b,#251016);
-padding:15px;font-weight:bold
+.btn{
+ display:inline-block;background:var(--red);color:white;
+ padding:13px 25px;border-radius:4px;
+ margin:10px;font-weight:bold;border:0;cursor:pointer;
 }
-#chat-header small{display:block;color:#ffc1c8;font-weight:normal}
+.btn:hover{background:#a90015}
+section{padding:75px 9%;text-align:center}
+.section-title{font-size:32px;margin-bottom:35px}
+.section-title span{color:var(--red)}
+.about{background:#101010}
+.about p{max-width:700px;margin:auto;color:#aaa;line-height:2}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;margin-top:30px;
+}
+.card{
+ background:#121212;border:1px solid #292929;
+ padding:30px 20px;border-radius:8px;
+}
+.card h3{color:var(--red);margin-bottom:13px}
+.card p{color:#999;line-height:1.7;font-size:14px}
+.rules{background:#101010}
+.rules ul{
+ max-width:650px;margin:auto;list-style:none;text-align:left;
+}
+.rules li{
+ padding:15px;border-bottom:1px solid #292929;color:#bbb;
+}
+.rules li::before{content:"◆ ";color:var(--red)}
+.join-form{
+ max-width:520px;margin:auto;text-align:left;
+}
+.join-form label{display:block;margin:15px 0 7px;color:#bbb}
+.join-form input,.join-form select,.join-form textarea{
+ width:100%;padding:13px;background:#151515;
+ border:1px solid #333;color:white;border-radius:4px;
+ outline:none;
+}
+.join-form input:focus,.join-form select:focus,
+.join-form textarea:focus{border-color:var(--red)}
+.join-form button{width:100%;margin:20px 0}
+#applicationResult{
+ display:none;background:#151515;border:1px solid #333;
+ padding:18px;margin-top:15px;border-radius:5px;
+ line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;padding:30px;background:#050505;
+ color:#666;border-top:1px solid #222;font-size:13px;
+}
+
+/* ATLAS AI CHAT */
+#chatButton{
+ position:fixed;bottom:22px;right:22px;z-index:20;
+ background:var(--red);color:white;border:0;
+ padding:15px 20px;border-radius:30px;
+ font-weight:bold;cursor:pointer;
+ box-shadow:0 0 20px #e5092044;
+}
+#chatBox{
+ display:none;position:fixed;bottom:85px;right:20px;
+ width:min(350px,calc(100vw - 30px));
+ height:440px;background:#101010;
+ border:1px solid #8e0012;border-radius:12px;
+ z-index:20;overflow:hidden;
+ box-shadow:0 0 35px #000;
+}
+.chat-header{
+ background:#b90019;padding:16px;
+ display:flex;justify-content:space-between;
+ font-weight:bold;
+}
+#closeChat{background:none;border:0;color:white;font-size:20px;cursor:pointer}
 #messages{
-height:335px;overflow-y:auto;padding:12px;
-display:flex;flex-direction:column;gap:10px
+ height:330px;overflow-y:auto;padding:13px;
+ display:flex;flex-direction:column;gap:10px;
 }
-.msg{
-padding:10px 12px;border-radius:12px;
-max-width:90%;font-size:13px;line-height:1.9;
-white-space:pre-wrap
+.message{
+ max-width:90%;padding:10px 12px;border-radius:9px;
+ font-size:13px;line-height:1.6;overflow-wrap:anywhere;
 }
-.bot{background:#24242e;align-self:flex-start}
-.user{background:#84202d;align-self:flex-end}
-#chat-form{
-display:flex;gap:7px;padding:10px;
-border-top:1px solid #333
+.bot{background:#242424;align-self:flex-start}
+.user{background:#a90018;align-self:flex-end}
+.chat-input{display:flex;border-top:1px solid #333}
+#chatInput{
+ flex:1;min-width:0;background:#171717;color:white;
+ border:0;padding:13px;outline:none;
 }
-#chat-input{
-flex:1;min-width:0;background:#0c0c11;
-border:1px solid #444;border-radius:9px;
-padding:10px;color:white;outline:none
+#sendMessage{
+ background:var(--red);color:white;border:0;
+ padding:0 17px;cursor:pointer;
 }
-#send{
-background:#c51f32;border:0;color:white;
-border-radius:9px;padding:0 15px;cursor:pointer
+@media(max-width:600px){
+ header{padding:15px 5%;flex-wrap:wrap;gap:15px}
+ nav{gap:13px;flex-wrap:wrap}
+ nav a{font-size:12px}
+ section{padding:55px 6%}
 }
-#send:disabled{opacity:.5}
 </style>
 </head>
+
 <body>
 
-<div id="atlas-chat">
-  <div id="chat-box">
-    <div id="chat-header">
-      🔴 ATLAS AI
-      <small>پشتیبان هوشمند کلن ATLAS</small>
-    </div>
+<header>
+ <div class="logo">ATLAS</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#modes">Modes</a>
+  <a href="#rules">Rules</a>
+  <a href="#join">Join</a>
+ </nav>
+</header>
 
-    <div id="messages">
-      <div class="msg bot">
-سلام! من ATLAS AI هستم 🤖
-درباره کالاف دیوتی موبایل و کلن ATLAS هر سؤالی داری بپرس.
-      </div>
-    </div>
+<main>
+<section class="hero" id="home">
+ <div class="tag">CLAN TAG : ATL</div>
+ <h1>AT<span>LAS</span></h1>
+ <p>One Clan. One Team. One Identity.</p>
+ <a href="#join" class="btn">JOIN THE CLAN</a>
+</section>
 
-    <form id="chat-form">
-      <input id="chat-input"
-      placeholder="پیامت رو بنویس..."
-      autocomplete="off" required>
-      <button id="send">ارسال</button>
-    </form>
+<section class="about" id="about">
+ <h2 class="section-title">ABOUT <span>ATLAS</span></h2>
+ <p>
+  ATLAS is a Call of Duty Mobile clan built around teamwork,
+  communication and competitive spirit.
+  We welcome players who respect the team and are ready to improve.
+ </p>
+ <div class="cards">
+  <div class="card">
+   <h3>CLAN NAME</h3>
+   <p>ATLAS</p>
   </div>
+  <div class="card">
+   <h3>CLAN TAG</h3>
+   <p>ATL</p>
+  </div>
+  <div class="card">
+   <h3>GAME</h3>
+   <p>Call of Duty Mobile</p>
+  </div>
+ </div>
+</section>
 
-  <button id="open-chat">🤖 پشتیبانی ATLAS AI</button>
+<section id="modes">
+ <h2 class="section-title">OUR <span>MODES</span></h2>
+ <div class="cards">
+  <div class="card">
+   <h3>MULTIPLAYER</h3>
+   <p>Team coordination, strategy and competitive matches.</p>
+  </div>
+  <div class="card">
+   <h3>BATTLE ROYALE</h3>
+   <p>Survival, teamwork and smart decisions.</p>
+  </div>
+  <div class="card">
+   <h3>TEAMWORK</h3>
+   <p>Respect your teammates and play as one team.</p>
+  </div>
+ </div>
+</section>
+
+<section class="rules" id="rules">
+ <h2 class="section-title">CLAN <span>RULES</span></h2>
+ <ul>
+  <li>Respect all clan members.</li>
+  <li>No insults or unnecessary drama.</li>
+  <li>Follow the clan leader's instructions.</li>
+  <li>Be active and support your teammates.</li>
+  <li>Cheating and unfair play are not allowed.</li>
+ </ul>
+</section>
+
+<section id="join">
+ <h2 class="section-title">JOIN <span>ATLAS</span></h2>
+ <p style="color:#999;margin-bottom:25px">
+  Complete the form to prepare your clan application.
+ </p>
+
+ <div class="join-form">
+  <label for="playerName">In-game name</label>
+  <input id="playerName" placeholder="Your CODM name">
+
+  <label for="playerUID">Player UID</label>
+  <input id="playerUID" placeholder="Your player UID">
+
+  <label for="playerMode">Preferred mode</label>
+  <select id="playerMode">
+   <option value="Multiplayer">Multiplayer</option>
+   <option value="Battle Royale">Battle Royale</option>
+   <option value="Both">Both</option>
+  </select>
+
+  <label for="playerNote">Additional information (optional)</label>
+  <textarea id="playerNote" rows="3" placeholder="Tell us about yourself"></textarea>
+
+  <button class="btn" onclick="createApplication()">CREATE APPLICATION</button>
+
+  <div id="applicationResult">
+   <div id="applicationText"></div>
+   <button class="btn" onclick="copyApplication()">COPY APPLICATION</button>
+   <a class="btn" href="https://t.me/AMIRPAY_0076" target="_blank">
+    CONTACT LEADER
+   </a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ © 2026 ATLAS CLAN | CALL OF DUTY MOBILE
+</footer>
+
+<!-- ATLAS AI -->
+<button id="chatButton" onclick="toggleChat()">ATLAS AI</button>
+
+<div id="chatBox">
+ <div class="chat-header">
+  <span>ATLAS AI SUPPORT</span>
+  <button id="closeChat" onclick="toggleChat()">×</button>
+ </div>
+
+ <div id="messages">
+  <div class="message bot">
+   Welcome to ATLAS AI. Ask me about COD Mobile or the ATLAS clan.
+  </div>
+ </div>
+
+ <div class="chat-input">
+  <input id="chatInput" placeholder="Ask something..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+  <button id="sendMessage" onclick="sendMessage()">SEND</button>
+ </div>
 </div>
 
 <script>
-const box=document.getElementById("chat-box");
-const open=document.getElementById("open-chat");
-const messages=document.getElementById("messages");
-const form=document.getElementById("chat-form");
-const input=document.getElementById("chat-input");
-const send=document.getElementById("send");
+function createApplication(){
+ const name=document.getElementById("playerName").value.trim();
+ const uid=document.getElementById("playerUID").value.trim();
+ const mode=document.getElementById("playerMode").value;
+ const note=document.getElementById("playerNote").value.trim();
 
-open.onclick=()=>{
-  box.style.display=box.style.display==="block"?"none":"block";
-};
+ if(!name||!uid){
+  alert("Please enter your in-game name and UID.");
+  return;
+ }
+
+ const application=
+`ATLAS CLAN APPLICATION
+
+Player: ${name}
+UID: ${uid}
+Preferred Mode: ${mode}
+Additional Information: ${note||"None"}
+
+I want to join ATLAS.`;
+
+ document.getElementById("applicationText").textContent=application;
+ document.getElementById("applicationResult").style.display="block";
+}
+
+function copyApplication(){
+ const text=document.getElementById("applicationText").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert("Application copied!"))
+   .catch(()=>alert("Please copy the application manually."));
+ }else{
+  alert("Please copy the application manually.");
+ }
+}
+
+function toggleChat(){
+ const box=document.getElementById("chatBox");
+ box.style.display=box.style.display==="block"?"none":"block";
+}
 
 function addMessage(text,type){
-  const div=document.createElement("div");
-  div.className="msg "+type;
-  div.textContent=text;
-  messages.appendChild(div);
-  messages.scrollTop=messages.scrollHeight;
+ const messages=document.getElementById("messages");
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
 }
 
 function localAnswer(text){
-  const t=text.toLowerCase();
+ const q=text.toLowerCase();
 
-  if(t.includes("کلن") || t.includes("عضویت"))
-    return "کلن ATLAS با تگ ATL در مولتی‌پلیر و بتل رویال فعالیت می‌کنه. برای درخواست عضویت از فرم سایت یا تلگرام لیدر استفاده کن.";
+ if(q.includes("hello")||q.includes("hi")||q.includes("سلام"))
+  return "Welcome to ATLAS! How can I help you with COD Mobile or our clan?";
 
-  if(t.includes("لیدر") || t.includes("تلگرام"))
-    return "برای ارتباط با لیدر کلن می‌تونی از این آدرس استفاده کنی:\nhttps://t.me/AMIRPAY_0076";
+ if(q.includes("join")||q.includes("عضو")||q.includes("عضویت"))
+  return "To apply for ATLAS, complete the Join form on this website and contact our leader on Telegram: @AMIRPAY_0076";
 
-  if(t.includes("بتل") || t.includes("رویال"))
-    return "بتل رویال یکی از حالت‌های اصلی فعالیت کلن ATLAS هست.";
+ if(q.includes("leader")||q.includes("مدیر")||q.includes("لیدر"))
+  return "The ATLAS clan leader can be contacted through Telegram: @AMIRPAY_0076";
 
-  if(t.includes("مولتی") || t.includes("mp"))
-    return "مولتی‌پلیر هم یکی از حالت‌های اصلی فعالیت کلن ATLAS هست.";
+ if(q.includes("tag")||q.includes("تگ"))
+  return "Our official clan tag is ATL.";
 
-  if(t.includes("سلام"))
-    return "سلام! به پشتیبانی ATLAS خوش اومدی. چه سؤالی درباره کالاف یا کلن داری؟";
+ if(q.includes("name")||q.includes("اسم"))
+  return "Our clan name is ATLAS.";
 
-  return "برای پاسخ دقیق‌تر، باید نسخه هوش مصنوعی به سرور متصل بشه. فعلاً می‌تونم اطلاعات پایه کلن ATLAS رو در اختیارت بذارم.";
+ if(q.includes("br")||q.includes("battle royale"))
+  return "ATLAS supports Battle Royale. Teamwork and communication are important.";
+
+ if(q.includes("mp")||q.includes("multiplayer"))
+  return "ATLAS also supports Multiplayer mode.";
+
+ if(q.includes("rule")||q.includes("قانون"))
+  return "Respect members, avoid drama, stay active and never use cheats.";
+
+ if(q.includes("cod")||q.includes("call of duty")||q.includes("کالاف"))
+  return "I can help with basic Call of Duty Mobile questions and ATLAS clan information. Ask me something specific!";
+
+ return "I'm ATLAS AI support. I can only answer questions about Call of Duty Mobile and the ATLAS clan. Try asking about joining, clan rules, modes or the clan tag.";
 }
 
-form.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const text=input.value.trim();
-  if(!text)return;
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const text=input.value.trim();
+ if(!text)return;
 
-  addMessage(text,"user");
-  input.value="";
-  send.disabled=true;
+ addMessage(text,"user");
+ input.value="";
 
-  try{
-    // آدرس سرور هوش مصنوعی را بعداً اینجا قرار می‌دهیم.
-    const response=localAnswer(text);
-    addMessage(response,"bot");
-  }catch(error){
-    addMessage("ارتباط با پشتیبانی موقتاً برقرار نیست.","bot");
-  }
-
-  send.disabled=false;
-});
+ setTimeout(()=>{
+  addMessage(localAnswer(text),"bot");
+ },350);
+}
 </script>
 
 </body>
